@@ -77,6 +77,10 @@ def make_teleoperator_from_config(config: TeleoperatorConfig) -> Teleoperator:
         from .reachy2_teleoperator import Reachy2Teleoperator
 
         return Reachy2Teleoperator(config)
+    elif config.type == "space_mouse":
+        from .space_mouse import SpaceMouseTeleop
+
+        return SpaceMouseTeleop(config)
     else:
         try:
             return cast(Teleoperator, make_device_from_device_class(config))
